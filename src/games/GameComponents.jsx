@@ -5,6 +5,7 @@ import { getBest, saveBest } from '../utils/storage'
 import ArrowRunner from './ArrowRunner'
 import Snake from './Snake'
 import LevelStage from './LevelStage'
+import FocusCircle from './FocusCircle'
 const ArrowEscape = lazy(() => import('./arrow-escape/ArrowEscape'))
 
 function useGameScore(id, initial = 0) {
@@ -215,6 +216,6 @@ function ReactionTest({ level, onLevelComplete }){
     const [round, setRound] = useState(0)
     const game=getGame(gameId)
     if(!game)return null
-    const map={snake:<Snake/>,2048:<Two048/>, 'memory-match':<MemoryMatch/>, 'tic-tac-toe':<TicTacToe/>, 'reaction-test':<ReactionTest/>, minesweeper:<Minesweeper/>, sudoku:<Sudoku/>, 'brick-breaker':<BrickBreaker/>, 'word-search':<WordSearch/>, solitaire:<Solitaire/>, 'arrow-runner':<ArrowRunner/>, 'arrow-escape':<Suspense fallback={<div className="loading">Loading puzzle...</div>}><ArrowEscape/></Suspense>}
+    const map={snake:<Snake/>,2048:<Two048/>, 'focus-circle':<FocusCircle/>, 'memory-match':<MemoryMatch/>, 'tic-tac-toe':<TicTacToe/>, 'reaction-test':<ReactionTest/>, minesweeper:<Minesweeper/>, sudoku:<Sudoku/>, 'brick-breaker':<BrickBreaker/>, 'word-search':<WordSearch/>, solitaire:<Solitaire/>, 'arrow-runner':<ArrowRunner/>, 'arrow-escape':<Suspense fallback={<div className="loading">Loading puzzle...</div>}><ArrowEscape/></Suspense>}
     return <GameLayout game={game} onRestart={gameId === 'arrow-escape' ? undefined : () => setRound((value) => value + 1)} instructions={gameInstructions[gameId]}><div className="game-content"><LevelStage key={gameId} gameId={gameId} restartSignal={round}>{map[gameId]}</LevelStage></div></GameLayout>
   }

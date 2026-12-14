@@ -116,3 +116,44 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6be8
 @keyframes card-reveal{from{transform:scaleX(.65)}to{transform:scaleX(1)}}
 @keyframes tile-arrive{from{transform:scale(.88)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.memory-card.revealed,.tile:not(.tile-0){animation:none}}
+
+/* Homepage arcade polish */
+.art-focus-circle{background:linear-gradient(135deg,#5963df,#a446a5)}
+.hero-kicker{flex-wrap:wrap}
+.hero-live{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:5px 8px;border:1px solid #6be8f244;border-radius:999px;background:#0b25304d;color:#a8f4e3;font-size:9px;letter-spacing:.1em}
+.hero-live i{width:6px;height:6px;border-radius:50%;background:#63edb2;box-shadow:0 0 10px #63edb2}
+.hero-copy h1{max-width:560px}
+.hero-stats{display:flex;align-items:center;gap:16px;margin-top:22px}
+.hero-stats div{display:flex;align-items:baseline;gap:6px}
+.hero-stats strong{color:#fff;font-size:17px;font-weight:900;letter-spacing:-.04em}
+.hero-stats span{color:#a7aacb;font-size:9px;font-weight:800;letter-spacing:.1em}
+.hero-stats i{width:1px;height:20px;background:#ffffff25}
+.arcade-console{animation:console-float 5s ease-in-out infinite}
+.orb-one{animation:orb-float 4s ease-in-out infinite}
+.orb-two{animation:orb-float 4.7s ease-in-out -1s infinite}
+.orb-three{animation:orb-float 5.2s ease-in-out -2s infinite}
+.category-heading{max-width:1180px;margin:0 auto 10px;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.category-heading span:first-child{color:#e5e6f4;font-size:13px;font-weight:900;letter-spacing:.08em}
+.category-heading span:last-child{color:#747b9b;font-size:9px;font-weight:800;letter-spacing:.14em}
+.category-strip{padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#51458f transparent}
+.category-strip button{transition:background .2s,color .2s,transform .2s,border-color .2s}
+.category-strip button:hover{transform:translateY(-2px);border-color:#9c85f777}
+.game-card:focus-visible{outline:3px solid #6be8f2;outline-offset:4px}
+.game-card:hover .play-pill{background:#b4fff3}
+@keyframes console-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-8px) rotate(-5deg)}}
+@keyframes orb-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:900px){
+  .category-heading{padding:0 20px}
+}
+@media(max-width:640px){
+  .hero-stats{gap:10px;margin-top:18px}
+  .hero-stats div{gap:4px;flex-direction:column}
+  .hero-stats strong{font-size:15px}
+  .hero-stats span{font-size:8px}
+  .category-heading{padding:0 16px}
+  .category-heading span:first-child{font-size:12px}
+  .category-heading span:last-child{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .arcade-console,.orb-one,.orb-two,.orb-three{animation:none}
+}

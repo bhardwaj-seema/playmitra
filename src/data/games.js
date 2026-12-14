@@ -1,5 +1,6 @@
 export const games = [
   { id: 'arrow-escape', title: 'Arrow Escape', description: 'Clear the paths and guide every arrow off the board.', category: 'Puzzle', icon: '↗️', difficulty: 'Easy to Expert', featured: true, playable: true },
+  { id: 'focus-circle', title: 'Focus Circle', description: 'Find the shuffled numbers in order before time runs out.', category: 'Brain Games', icon: '🎯', difficulty: 'Medium', featured: true, playable: true },
   { id: 'snake', title: 'Snake', description: 'Eat, grow, and avoid crashing in this arcade classic.', category: 'Arcade', icon: '🐍', difficulty: 'Easy', featured: true, playable: true },
   { id: '2048', title: '2048', description: 'Combine matching tiles and build the legendary 2048 tile.', category: 'Number Games', icon: '🔢', difficulty: 'Medium', featured: true, playable: true },
   { id: 'memory-match', title: 'Memory Match', description: 'Flip cards, find pairs, and train your visual memory.', category: 'Brain Games', icon: '🃏', difficulty: 'Easy', featured: true, playable: true },
@@ -17,6 +18,7 @@ export const categories = ['All', 'Arcade', 'Puzzle', 'Brain Games', 'Classic', 
 export const getGame = (id) => games.find((game) => game.id === id)
 
 export const gameInstructions = {
+  'focus-circle': 'Select the shuffled numbers on the rotating circles in ascending order before time runs out. Hover over a number or hold it on a touchscreen to pause the rotation; the timer keeps running. In classic mode, find 1 to 20 in 30 seconds. Levels add more numbers or less time. Wrong selections do not advance your progress.',
   snake: 'Use arrow keys or WASD to move. On phones, swipe the board or use the directional controls. Press P to pause.',
   '2048': 'Use arrow keys or swipe the board to merge matching tiles.',
   'memory-match': 'Select cards to find every matching pair.',

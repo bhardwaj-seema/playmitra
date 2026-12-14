@@ -20,12 +20,19 @@ export default function HomePage() {
     <main>
       <section className="hero-section">
         <div className="hero-copy">
-          <span className="hero-kicker"><Sparkles size={14}/> YOUR NEXT PLAY BREAK</span>
-          <h1>Find your<br/><span>kind of fun.</span></h1>
-          <p>A little adventure for every kind of break. Pick a game and jump right in.</p>
+          <div className="hero-kicker"><Sparkles size={14}/> THE PLAYMITRA ARCADE <span className="hero-live"><i/> OPEN NOW</span></div>
+          <h1>Ready, player<br/><span>one?</span></h1>
+          <p>Pick a game, chase a high score, and jump straight into the fun. Your next favorite is one click away.</p>
           <div className="hero-actions">
-            <Link to="/games/" className="hero-cta"><Gamepad2 size={19}/> Explore games <ArrowRight size={17}/></Link>
+            <Link to="/games/" className="hero-cta"><Gamepad2 size={19}/> Enter the arcade <ArrowRight size={17}/></Link>
             <span><Zap size={15}/> Free to play · No downloads</span>
+          </div>
+          <div className="hero-stats" aria-label="Arcade highlights">
+            <div><strong>{games.length}</strong><span>GAMES</span></div>
+            <i/>
+            <div><strong>0</strong><span>DOWNLOADS</span></div>
+            <i/>
+            <div><strong>100%</strong><span>FREE TO PLAY</span></div>
           </div>
           <div className="search-box">
             <Search size={20}/>
@@ -44,6 +51,10 @@ export default function HomePage() {
           <div className="orb orb-three"><span>♠</span><small>CLASSICS</small></div>
         </div>
       </section>
+      <div className="category-heading">
+        <span>CHOOSE YOUR MODE</span>
+        <span>FIND YOUR NEXT FAVORITE</span>
+      </div>
       <section className="category-strip" aria-label="Game categories">
         {categories.map((item) => <button key={item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}</button>)}
       </section>
@@ -55,13 +66,13 @@ export default function HomePage() {
       ) : (
         <>
           <section className="content-section">
-            <div className="section-heading"><div><span className="eyebrow">HAND-PICKED</span><h2>Featured games</h2></div><Link to="/games/">View all <ArrowRight size={17}/></Link></div>
+            <div className="section-heading"><div><span className="eyebrow">START HERE</span><h2>Pick your next game</h2></div><Link to="/games/">See all {games.length} <ArrowRight size={17}/></Link></div>
             <div className="game-grid">{games.filter((game) => game.featured).slice(0, 5).map((game) => <GameCard key={game.id} game={game}/>)}</div>
           </section>
           {recent.length > 0 && <section className="content-section"><div className="section-heading"><div><span className="eyebrow">YOUR HISTORY</span><h2>Recently played</h2></div><Link to="/recently-played/">View all <ArrowRight size={17}/></Link></div><div className="game-grid">{recent.slice(0, 5).map((game) => <GameCard key={game.id} game={game}/>)}</div></section>}
           <AdSlot label="Homepage banner" />
           <section className="content-section">
-            <div className="section-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>Popular games</h2></div><Link to="/games/">Explore <ArrowRight size={17}/></Link></div>
+            <div className="section-heading"><div><span className="eyebrow">THE ARCADE NEVER CLOSES</span><h2>Keep the fun going</h2></div><Link to="/games/">Explore all <ArrowRight size={17}/></Link></div>
             <div className="game-grid">{games.slice().reverse().slice(0, 5).map((game) => <GameCard key={game.id} game={game}/>)}</div>
           </section>
         </>

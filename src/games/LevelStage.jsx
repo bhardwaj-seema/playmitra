@@ -1,5 +1,6 @@
 import { cloneElement, useCallback, useEffect, useState } from 'react'
 import { readStorage, writeStorage } from '../utils/storage'
+import { FOCUS_LEVELS } from './focusCircleEngine'
 
 const levels = {
   snake: { count: 5, goal: (level) => `Score ${level * 50} points` },
@@ -12,6 +13,7 @@ const levels = {
   'brick-breaker': { count: 4, goal: (level) => `Clear ${level + 2} rows of bricks` },
   'word-search': { count: 5, goal: (level) => `Find ${level + 2} words` },
   'arrow-runner': { count: 5, goal: (level) => `Run ${40 + level * 20} distance` },
+  'focus-circle': { count: FOCUS_LEVELS.length, goal: (level) => `Find ${FOCUS_LEVELS[level - 1].count} numbers in ${FOCUS_LEVELS[level - 1].seconds} seconds` },
 }
 
 export default function LevelStage({ gameId, children, restartSignal }) {
