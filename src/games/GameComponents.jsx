@@ -168,9 +168,11 @@ function ReactionTest({ level, onLevelComplete }){
     const [grid,setGrid]=useState([])
     const [found,setFound]=useState([])
     const [selected,setSelected]=useState([])
+    const [showWin,setShowWin]=useState(false)
     const selection=useRef([])
     const restart=()=>{
       const g=Array.from({length:size},()=>Array(size).fill(''))
+      let allPlaced=true
       words.forEach((word, wordIndex)=>{
         let placed=false
         if(level){Array.from(word).forEach((ch,k)=>{g[wordIndex][wordIndex%2 ? size-1-k : k]=ch});return}
@@ -185,18 +187,24 @@ function ReactionTest({ level, onLevelComplete }){
             Array.from(word).forEach((ch,k)=>{g[r0+dr*k][c0+dc*k]=ch});placed=true
           }
         }
+        if(!placed)allPlaced=false
       })
+      if(!allPlaced){
+        g.forEach((row)=>row.fill(''))
+        words.forEach((word,wordIndex)=>Array.from(word).forEach((ch,k)=>{g[wordIndex][wordIndex%2 ? size-1-k : k]=ch}))
+      }
       const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'
       for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!g[r][c])g[r][c]=letters[Math.floor(Math.random()*letters.length)]
-      setGrid(g);setFound([]);setSelected([])
+      selection.current=[];setGrid(g);setFound([]);setSelected([]);setShowWin(false)
     }
     useEffect(()=>restart(),[])
     useEffect(()=>{if(level&&found.length===words.length)onLevelComplete()},[found.length,level,onLevelComplete,words.length])
-    const finish=()=>{const text=selection.current.map(([r,c])=>grid[r]?.[c]).join('');const reverse=[...text].reverse().join('');const match=words.find((w)=>w===text||w===reverse);if(match&&!found.includes(match)){setFound((f)=>[...f,match])}selection.current=[];setSelected([])}
-    const enter=(event)=>{const cell=event.target.closest('[data-row]');if(!cell)return;selection.current=[[Number(cell.dataset.row),Number(cell.dataset.col)]];setSelected(selection.current);event.currentTarget.setPointerCapture(event.pointerId)}
+    const finish=()=>{const cells=selection.current;const text=cells.map(([r,c])=>grid[r]?.[c]).join('');const reverse=[...text].reverse().join('');const match=words.find((w)=>w===text||w===reverse);if(match&&!found.some((item)=>item.word===match)){setFound((f)=>[...f,{word:match,cells}]);if(!level&&found.length+1===words.length)setShowWin(true)}selection.current=[];setSelected([])}
+    const enter=(event)=>{if(found.length===words.length)return;const cell=event.target.closest('[data-row]');if(!cell)return;selection.current=[[Number(cell.dataset.row),Number(cell.dataset.col)]];setSelected(selection.current);event.currentTarget.setPointerCapture(event.pointerId)}
     const hover=(event)=>{if(!selection.current.length)return;const cell=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-row]');if(!cell)return;const r=Number(cell.dataset.row),c=Number(cell.dataset.col);const [sr,sc]=selection.current[0];if(r!==sr&&c!==sc&&Math.abs(r-sr)!==Math.abs(c-sc))return;const steps=Math.max(Math.abs(r-sr),Math.abs(c-sc));selection.current=Array.from({length:steps+1},(_,k)=>[sr+Math.sign(r-sr)*k,sc+Math.sign(c-sc)*k]);setSelected(selection.current)}
     const isSelected=(r,c)=>selected.some(([sr,sc])=>sr===r&&sc===c)
-    return <div><div className="word-list">{words.map((w)=><span className={found.includes(w)?'found':''} key={w}>{w}</span>)}</div><div className="word-grid" onPointerDown={enter} onPointerMove={hover} onPointerUp={finish} onPointerCancel={()=>{selection.current=[];setSelected([])}}>{grid.map((row,r)=>row.map((ch,c)=><button key={`${r}-${c}`} data-row={r} data-col={c} className={isSelected(r,c)?'selected':''}>{ch}</button>))}</div></div>
+    const foundCells=new Set(found.flatMap((item)=>item.cells.map(([r,c])=>`${r}-${c}`)))
+    return <div className="word-search"><div className="word-list">{words.map((w)=><span className={found.some((item)=>item.word===w)?'found':''} key={w}>{w}</span>)}</div><div className="word-grid" onPointerDown={enter} onPointerMove={hover} onPointerUp={finish} onPointerCancel={()=>{selection.current=[];setSelected([])}}>{grid.map((row,r)=>row.map((ch,c)=><button key={`${r}-${c}`} data-row={r} data-col={c} className={`${foundCells.has(`${r}-${c}`)?'found ':''}${isSelected(r,c)?'selected':''}`}>{ch}</button>))}</div>{showWin&&<div className="word-complete" role="status"><div><span aria-hidden="true">✦</span><h2>Puzzle complete!</h2><p>You found all {words.length} words.</p><div className="word-complete-actions"><button type="button" onClick={()=>setShowWin(false)}>View puzzle</button><button type="button" onClick={restart}>Play again</button></div></div></div>}</div>
   }
 
   function Solitaire(){

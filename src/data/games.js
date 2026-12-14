@@ -27,7 +27,7 @@ export const gameInstructions = {
   minesweeper: 'Reveal safe cells. Right-click or long-press to flag suspected mines.',
   sudoku: 'Fill each row, column and 3x3 box with digits 1 through 9.',
   'brick-breaker': 'Move the paddle with your mouse, touch, or arrow keys.',
-  'word-search': 'Press and drag across letters to select a word.',
+  'word-search': 'Press and drag across letters to select a word, forwards or backwards. Found words stay highlighted on the grid.',
   solitaire: 'Move cards by suit and descending rank. Build all four foundations in ascending suit order.',
   'arrow-runner': 'Press Arrow Up, W, Space, or tap the game to jump. Press P or use Pause to take a break.',
   'arrow-escape': 'Select arrows whose paths to the edge are clear. Remove every arrow to complete the puzzle.',
