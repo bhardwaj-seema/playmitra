@@ -31,11 +31,11 @@ export default function GameLayout({ game, children, instructions, onRestart }) 
         {onRestart && <button className="restart-button" onClick={onRestart}><RotateCcw size={18}/> Restart</button>}
       </div>
       <div className="game-stage">{children}</div>
-      <AdSlot label="Below game advertisement" />
       <section className="instructions">
         <h2>How to play</h2>
         <p>{instructions}</p>
       </section>
+      <AdSlot key={game.id} placement="game" />
       <section>
         <div className="section-heading"><h2>More games</h2></div>
         <div className="game-grid">{games.filter((item) => item.id !== game.id).slice(0, 4).map((item) => <GameCard key={item.id} game={item}/>)}</div>

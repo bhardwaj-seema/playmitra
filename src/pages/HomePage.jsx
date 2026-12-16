@@ -70,7 +70,7 @@ export default function HomePage() {
             <div className="game-grid">{games.filter((game) => game.featured).slice(0, 5).map((game) => <GameCard key={game.id} game={game}/>)}</div>
           </section>
           {recent.length > 0 && <section className="content-section"><div className="section-heading"><div><span className="eyebrow">YOUR HISTORY</span><h2>Recently played</h2></div><Link to="/recently-played/">View all <ArrowRight size={17}/></Link></div><div className="game-grid">{recent.slice(0, 5).map((game) => <GameCard key={game.id} game={game}/>)}</div></section>}
-          <AdSlot label="Homepage banner" />
+          <AdSlot placement="home" />
           <section className="content-section">
             <div className="section-heading"><div><span className="eyebrow">THE ARCADE NEVER CLOSES</span><h2>Keep the fun going</h2></div><Link to="/games/">Explore all <ArrowRight size={17}/></Link></div>
             <div className="game-grid">{games.slice().reverse().slice(0, 5).map((game) => <GameCard key={game.id} game={game}/>)}</div>

@@ -63,6 +63,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6be8
 .card-content{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:15px}
 .card-content h3{line-height:1.3}.card-content p{color:#a7afc7}.card-arrow{color:#a89af2;font-size:20px}
 .ad-slot{max-width:1132px;margin:34px auto;background:#13152b80}
+.ad-slot-live{min-width:0;padding:8px 0}
+.ad-slot-live .adsbygoogle{min-height:90px}
 .game-heading h1{letter-spacing:-.04em}.game-heading p{line-height:1.6}
 .game-toolbar{min-height:52px;padding:0 0 4px}.game-status{display:flex;align-items:center;gap:9px;color:#afb5cb;font-size:13px;font-weight:700}.game-status>span:last-child{color:#555c7a}
 .status-dot{width:8px;height:8px;border-radius:50%;background:#60e3b6;box-shadow:0 0 12px #60e3b6}
